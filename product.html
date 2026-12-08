@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>Product Details | PC Hardware Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="product-page">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="PC Hardware Store home">PC <span>HARDWARE</span> STORE</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <details class="category-menu"><summary>Categories</summary><div class="category-dropdown">
+        <a href="gaming-pcs.html">Gaming PCs &amp; Bundles</a><a href="laptops.html">Laptops</a><a href="components.html">Computer Components</a><a href="monitors.html">Monitors</a><a href="accessories.html">Accessories</a>
+      </div></details>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <button class="cart-toggle" type="button" aria-label="Open shopping cart">Cart <span class="cart-count">0</span></button>
+    </nav>
+  </header>
+  <main class="section-shell product-detail-main">
+    <nav class="product-breadcrumbs" id="product-breadcrumbs" aria-label="Breadcrumb" hidden></nav>
+    <div id="product-detail-content" aria-live="polite"><p class="product-loading">Loading product details…</p></div>
+    <section class="related-products" aria-labelledby="related-products-title">
+      <div class="section-heading"><div><p class="eyebrow">KEEP EXPLORING</p><h2 id="related-products-title">More from this category</h2></div><a class="text-link" id="back-to-category" href="shop.html#products">Browse category </a></div>
+      <div class="product-grid shop-grid" id="related-product-list"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="index.html">PC <span>HARDWARE</span> STORE</a><p>Hardware for work, play, and everything in between.</p><p class="copyright">© 2026 PC Hardware Store · Sample project prices</p></footer>
+  <script src="catalog.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

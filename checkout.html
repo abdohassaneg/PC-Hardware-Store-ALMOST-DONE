@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909"><title>PC Hardware Store | Checkout</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="checkout-page">
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="PC Hardware Store home">PC <span>HARDWARE</span> STORE</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="shop.html">Shop</a>
+      <details class="category-menu"><summary>Categories</summary><div class="category-dropdown">
+        <a href="gaming-pcs.html">Gaming PCs &amp; Bundles</a><a href="laptops.html">Laptops</a><a href="components.html">Computer Components</a><a href="monitors.html">Monitors</a><a href="accessories.html">Accessories</a>
+      </div></details>
+      <a href="about.html">About Us</a><a href="contact.html">Contact Us</a>
+      <button class="cart-toggle" type="button" aria-label="Open shopping cart">Cart <span class="cart-count">0</span></button>
+    </nav>
+  </header>
+  <main class="section-shell checkout-main">
+    <div class="checkout-heading">
+      <div class="checkout-heading-copy">
+        <p class="eyebrow">ORDER CHECKOUT</p>
+        <h1>Checkout</h1>
+        <p>Enter your contact and delivery details, then choose how you would like to pay.</p>
+      </div>
+      <ol class="checkout-progress" aria-label="Checkout steps">
+        <li class="is-current"><span>01</span> Contact</li>
+        <li><span>02</span> Delivery</li>
+        <li><span>03</span> Payment</li>
+      </ol>
+    </div>
+    <div class="checkout-layout">
+      <form class="checkout-form" id="checkout-form">
+        <section class="checkout-section" aria-labelledby="contact-title">
+          <div class="checkout-section-heading">
+            <span class="checkout-step-number">01</span>
+            <div><p class="eyebrow">CONTACT</p><h2 id="contact-title">Contact information</h2></div>
+          </div>
+          <div class="checkout-fields-grid">
+            <div class="form-row"><label for="demo-email">Email address</label><input id="demo-email" type="email" autocomplete="off" placeholder="you@example.com" required></div>
+            <div class="form-row"><label for="demo-phone">Phone number</label><input id="demo-phone" type="tel" autocomplete="off" placeholder="010 0000 0000" required></div>
+          </div>
+        </section>
+
+        <section class="checkout-section" aria-labelledby="delivery-title">
+          <div class="checkout-section-heading">
+            <span class="checkout-step-number">02</span>
+            <div><p class="eyebrow">DELIVERY</p><h2 id="delivery-title">Delivery address</h2></div>
+          </div>
+          <div class="checkout-fields-grid">
+            <div class="checkout-country field-wide"><span>Country / Region</span><strong>Egypt</strong></div>
+            <div class="form-row"><label for="demo-first-name">First name</label><input id="demo-first-name" type="text" autocomplete="off" required></div>
+            <div class="form-row"><label for="demo-last-name">Last name</label><input id="demo-last-name" type="text" autocomplete="off" required></div>
+            <div class="form-row field-wide"><label for="demo-address">Address</label><input id="demo-address" type="text" autocomplete="off" placeholder="Street and building" required></div>
+            <div class="form-row field-wide"><label for="demo-apartment">Apartment, suite, etc. <span class="optional-label">(optional)</span></label><input id="demo-apartment" type="text" autocomplete="off"></div>
+            <div class="form-row"><label for="demo-city">City</label><input id="demo-city" type="text" autocomplete="off" required></div>
+            <div class="form-row"><label for="demo-governorate">Governorate</label><select id="demo-governorate" required><option value="" selected disabled>Choose governorate</option><option>Cairo</option><option>Giza</option><option>Alexandria</option><option>Other</option></select></div>
+            <div class="form-row"><label for="demo-postal-code">Postal code <span class="optional-label">(optional)</span></label><input id="demo-postal-code" type="text" autocomplete="off"></div>
+          </div>
+        </section>
+
+        <section class="checkout-section shipping-section" aria-labelledby="shipping-title">
+          <div class="checkout-section-heading">
+            <span class="checkout-step-number">03</span>
+            <div><p class="eyebrow">SHIPPING METHOD</p><h2 id="shipping-title">Choose a delivery method</h2></div>
+          </div>
+          <label class="shipping-choice">
+            <input type="radio" name="shipping-method" value="standard" checked>
+            <span><strong>Standard delivery</strong><small>Delivered to your address</small></span>
+            <b>EGP 50</b>
+          </label>
+        </section>
+
+        <section class="checkout-section payment-section" aria-labelledby="payment-title">
+          <div class="checkout-section-heading">
+            <span class="checkout-step-number">04</span>
+            <div><p class="eyebrow">PAYMENT</p><h2 id="payment-title">Choose a payment method</h2></div>
+          </div>
+          <label class="payment-choice"><input type="radio" name="payment-method" value="cod" checked><span><strong>Cash on delivery</strong><small>Pay when your order arrives.</small></span></label>
+          <label class="payment-choice"><input type="radio" name="payment-method" value="card"><span><strong>Credit or debit card</strong><small>Use your credit or debit card.</small></span></label>
+          <div id="card-fields" class="card-fields" hidden aria-hidden="true">
+            <div class="form-row"><label for="demo-card-number">Card number</label><input id="demo-card-number" type="text" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000"></div>
+            <div class="form-row"><label for="demo-card-name">Name on card</label><input id="demo-card-name" type="text" autocomplete="off" placeholder="Name as shown on card"></div>
+            <div class="card-field-pair">
+              <div class="form-row"><label for="demo-card-expiry">Expiry date</label><input id="demo-card-expiry" type="text" autocomplete="off" placeholder="MM / YY"></div>
+              <div class="form-row"><label for="demo-card-cvv">Security code</label><input id="demo-card-cvv" type="text" inputmode="numeric" autocomplete="off" placeholder="000"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="checkout-section billing-section" aria-labelledby="billing-title">
+          <div class="checkout-section-heading">
+            <span class="checkout-step-number">05</span>
+            <div><p class="eyebrow">BILLING ADDRESS</p><h2 id="billing-title">Where should we send the bill?</h2></div>
+          </div>
+          <div class="billing-address-choice-list">
+            <label class="billing-choice"><input type="radio" name="billing-address" value="same" checked><span>Same as delivery address</span></label>
+            <label class="billing-choice"><input type="radio" name="billing-address" value="different"><span>Use a different billing address</span></label>
+          </div>
+          <div id="billing-address-fields" class="checkout-fields-grid billing-address-fields" hidden aria-hidden="true">
+            <div class="form-row field-wide"><label for="billing-address">Billing address</label><input id="billing-address" type="text" autocomplete="off"></div>
+            <div class="form-row"><label for="billing-city">City</label><input id="billing-city" type="text" autocomplete="off"></div>
+            <div class="form-row"><label for="billing-governorate">Governorate</label><select id="billing-governorate"><option value="" selected disabled>Choose governorate</option><option>Cairo</option><option>Giza</option><option>Alexandria</option><option>Other</option></select></div>
+          </div>
+        </section>
+      </form>
+
+      <aside class="checkout-summary-card" aria-labelledby="summary-title">
+        <div class="checkout-summary-heading"><p class="eyebrow">ORDER SUMMARY</p><h2 id="summary-title">Your order</h2></div>
+        <div id="checkout-summary"></div>
+        <div class="checkout-summary-footer">
+          <button class="button button-gold place-order-button" type="submit" form="checkout-form">Complete order</button>
+          <p class="form-feedback checkout-feedback" id="checkout-feedback" role="status" aria-live="polite"></p>
+          <p class="sample-price-note">Catalog prices are sample project values in EGP.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer"><a class="brand" href="index.html">PC <span>HARDWARE</span> STORE</a><p>Hardware for work, play, and everything in between.</p><p class="copyright">© 2026 PC Hardware Store · Sample project prices</p></footer>
+  <script src="catalog.js" defer></script><script src="app.js" defer></script>
+</body>
+</html>

@@ -265,18 +265,18 @@
 
     panel.innerHTML = '<div class="filter-panel-heading"><div><p class="eyebrow">REFINE YOUR SEARCH</p><h2>Filters</h2></div>' +
       '<button class="text-button" type="button" id="clear-filters">Clear all</button></div>' +
-      (pageCategory === "all" ? '<fieldset><legend>Category</legend><label class="select-filter"><span class="visually-hidden">Choose category</span><select id="filter-category"><option value="">All categories</option>' +
-        Object.keys(categories).map((key) => '<option value="' + key + '">' + escapeHTML(categories[key].title) + '</option>').join("") + '</select></label></fieldset>' : "") +
-      '<fieldset><legend>Brand</legend><div class="filter-choice-list">' + brands.map((brand) =>
+      (pageCategory === "all" ? '<details class="filter-group"><summary>Category</summary><label class="select-filter"><span class="visually-hidden">Choose category</span><select id="filter-category"><option value="">All categories</option>' +
+        Object.keys(categories).map((key) => '<option value="' + key + '">' + escapeHTML(categories[key].title) + '</option>').join("") + '</select></label></details>' : "") +
+      '<details class="filter-group"><summary>Brand</summary><div class="filter-choice-list">' + brands.map((brand) =>
         '<label><input type="checkbox" name="brand-filter" value="' + escapeHTML(brand) + '"><span>' + escapeHTML(brand) + '</span></label>'
-      ).join("") + '</div></fieldset>' +
-      '<fieldset><legend>Price range (EGP)</legend><div class="price-range-fields"><label>From<input id="min-price" type="number" min="0" placeholder="0"></label><label>To<input id="max-price" type="number" min="0" placeholder="' + minHighest + '"></label></div></fieldset>' +
-      '<fieldset><legend>' + escapeHTML(facetHeading) + '</legend><div class="filter-choice-list">' + facets.map((facet) =>
+      ).join("") + '</div></details>' +
+      '<details class="filter-group"><summary>Price range (EGP)</summary><div class="price-range-fields"><label>From<input id="min-price" type="number" min="0" placeholder="0"></label><label>To<input id="max-price" type="number" min="0" placeholder="' + minHighest + '"></label></div></details>' +
+      '<details class="filter-group"><summary>' + escapeHTML(facetHeading) + '</summary><div class="filter-choice-list">' + facets.map((facet) =>
         '<label><input type="checkbox" name="facet-filter" value="' + escapeHTML(facet) + '"><span>' + escapeHTML(facet) + '</span></label>'
-      ).join("") + '</div></fieldset>' +
-      '<fieldset><legend>Product type</legend><div class="filter-choice-list">' + types.map((type) =>
+      ).join("") + '</div></details>' +
+      '<details class="filter-group"><summary>Product type</summary><div class="filter-choice-list">' + types.map((type) =>
         '<label><input type="checkbox" name="type-filter" value="' + escapeHTML(type) + '"><span>' + escapeHTML(type) + '</span></label>'
-      ).join("") + '</div></fieldset>' +
+      ).join("") + '</div></details>' +
       '<fieldset class="stock-filter"><label><input type="checkbox" id="in-stock-only"><span>Show in-stock products only</span></label></fieldset>';
 
     const search = document.querySelector("#product-search");

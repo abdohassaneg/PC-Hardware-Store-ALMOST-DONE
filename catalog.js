@@ -1,4 +1,3 @@
-/* Demo catalog data. Prices are examples in EGP, not live offers. */
 window.PC_CATEGORIES = {
   gaming: { title: "Gaming PCs & Bundles", filterLabel: "Build format", values: ["Desktop", "Bundle"] },
   laptops: { title: "Laptops", filterLabel: "Graphics", values: ["RTX 4050", "RTX 4060", "RTX 5060"] },
@@ -8,7 +7,6 @@ window.PC_CATEGORIES = {
 };
 
 window.PC_PRODUCTS = [
-  // Gaming desktops and bundles.
   {id:"pc-tuf-t500",category:"gaming",name:"ASUS TUF Gaming T500 Bundle",brand:"ASUS",price:94444,type:"Bundle",facet:"RTX 5060",image:"images/products/pc-tuf-t500.png",inStock:true,featured:true,specs:"Core 5 210H · RTX 5060 8GB · 16GB DDR5 · 1TB SSD · 23.8-inch 240Hz display"},
   {id:"pc-hero-4",category:"gaming",name:"HERO 4 Gaming PC Bundle",brand:"PC Builds",price:88500,type:"Bundle",facet:"RX 9070 GRE",image:"images/products/pc-hero-4.png",inStock:false,specs:"Core Ultra 5 245KF · RX 9070 GRE 12GB · 16GB DDR5 · 512GB SSD · 27-inch QHD monitor"},
   {id:"pc-7600-5060",category:"gaming",name:"Ryzen 5 RTX 5060 Gaming Build",brand:"PC Builds",price:78900,type:"Desktop",facet:"RTX 5060",image:"images/products/pc-7600-5060.png",inStock:true,featured:true,specs:"Ryzen 5 7600 · RTX 5060 8GB · 32GB DDR5 · 1TB NVMe SSD"},
@@ -20,7 +18,6 @@ window.PC_PRODUCTS = [
   {id:"pc-compact-5060",category:"gaming",name:"Compact RTX 5060 Desktop",brand:"PC Builds",price:74900,type:"Desktop",facet:"RTX 5060",image:"images/products/pc-compact-5060.png",inStock:true,specs:"Ryzen 5 7500F · RTX 5060 8GB · 16GB DDR5 · 1TB SSD · Compact case"},
   {id:"pc-5060ti",category:"gaming",name:"RTX 5060 Ti 16GB Gaming Build",brand:"PC Builds",price:99900,type:"Desktop",facet:"RTX 5060",image:"images/products/pc-5060ti.png",inStock:true,specs:"Ryzen 7 7700 · RTX 5060 Ti 16GB · 32GB DDR5 · 1TB NVMe SSD"},
 
-  // Laptops, with representative configurations from the supplied retailer pages.
   {id:"lap-nitro-v15-r7",category:"laptops",name:"Acer Nitro V15 ANV15-41-R418",brand:"Acer",price:47777,type:"Gaming laptop",facet:"RTX 4060",image:"images/products/lap-nitro-v15-r7.png",inStock:true,featured:true,specs:"Ryzen 7 7735HS · RTX 4060 8GB · 16GB RAM · 1TB SSD · 15.6-inch FHD 165Hz"},
   {id:"lap-tuf-a15",category:"laptops",name:"ASUS TUF A15 FA507NVR",brand:"ASUS",price:49500,type:"Gaming laptop",facet:"RTX 4060",image:"images/products/lap-tuf-a15.png",inStock:true,specs:"Ryzen 7 7435HS · RTX 4060 8GB · 16GB RAM · 512GB SSD · 15.6-inch FHD 144Hz"},
   {id:"lap-gigabyte-g6x",category:"laptops",name:"Gigabyte G6X 9KG",brand:"Gigabyte",price:49999,type:"Gaming laptop",facet:"RTX 4060",image:"images/products/lap-gigabyte-g6x.png",inStock:true,specs:"Core i7-13650HX · RTX 4060 8GB · 16GB DDR5 · 512GB SSD · 16-inch 165Hz"},
@@ -32,7 +29,6 @@ window.PC_PRODUCTS = [
   {id:"lap-nitro-v16",category:"laptops",name:"Acer Nitro V16 i7-14650HX",brand:"Acer",price:58888,type:"Gaming laptop",facet:"RTX 4060",image:"images/products/lap-nitro-v16.png",inStock:true,specs:"Core i7-14650HX · RTX 4060 8GB · 16GB RAM · 512GB SSD · 16-inch WQXGA"},
   {id:"lap-rog-strix-g17",category:"laptops",name:"ASUS ROG Strix G17",brand:"ASUS",price:61666,type:"Gaming laptop",facet:"RTX 4060",image:"images/products/lap-rog-strix-g17.png",inStock:false,specs:"Ryzen 9 7940HX · RTX 4060 8GB · 16GB RAM · 1TB SSD · 17.3-inch FHD 144Hz"},
 
-  // Desktop components.
   {id:"part-ryzen7600",category:"components",name:"AMD Ryzen 5 7600",brand:"AMD",price:8222,type:"CPU",facet:"AM5",image:"images/products/part-ryzen7600.png",inStock:true,featured:true,specs:"6 cores / 12 threads · Up to 5.1GHz · AM5 · DDR5 support"},
   {id:"part-ryzen7500f",category:"components",name:"AMD Ryzen 5 7500F",brand:"AMD",price:7500,type:"CPU",facet:"AM5",image:"images/products/part-ryzen7500f.png",inStock:true,specs:"6 cores / 12 threads · Up to 5.0GHz · AM5 · Tray processor"},
   {id:"part-galax5060",category:"components",name:"GALAX GeForce RTX 5060 EX 8GB",brand:"GALAX",price:19800,type:"Graphics card",facet:"RTX 5060",image:"images/products/part-galax5060.png",inStock:true,featured:true,specs:"8GB GDDR7 · PCIe 5.0 · Dual-fan cooling"},
@@ -44,7 +40,6 @@ window.PC_PRODUCTS = [
   {id:"part-nvme1tb",category:"components",name:"1TB NVMe PCIe 4.0 SSD",brand:"Kingston",price:5999,type:"SSD",facet:"1TB",image:"images/products/part-nvme1tb.png",inStock:true,specs:"1TB capacity · M.2 2280 · PCIe 4.0 · Up to 5,000MB/s"},
   {id:"part-edge850",category:"components",name:"Lian Li EDGE EG0850 850W",brand:"Lian Li",price:9999,type:"Power supply",facet:"850W",image:"images/products/part-edge850.png",inStock:true,specs:"850W · 80 PLUS Platinum · Fully modular · ATX 3.1"},
 
-  // Gaming, office, and portable displays.
   {id:"mon-philips-24",category:"monitors",name:"Philips 24E2G2200 23.8-inch",brand:"Philips",price:4444,type:"Gaming monitor",facet:"23.8 inch",image:"images/products/mon-philips-24.png",inStock:true,featured:true,specs:"FHD IPS · 144Hz · HDR10 · Adaptive Sync"},
   {id:"mon-msi-pro22",category:"monitors",name:"MSI PRO MP225 22-inch",brand:"MSI",price:3650,type:"Office monitor",facet:"24 inch",image:"images/products/mon-msi-pro22.png",inStock:true,specs:"FHD IPS · 100Hz · HDMI · VGA"},
   {id:"mon-acer-nitro24",category:"monitors",name:"Acer Nitro VG240Y P6BIP",brand:"Acer",price:4999,type:"Gaming monitor",facet:"24 inch",image:"images/products/mon-acer-nitro24.png",inStock:true,specs:"23.8-inch FHD Fast IPS · 144Hz · 1ms"},
@@ -56,7 +51,6 @@ window.PC_PRODUCTS = [
   {id:"mon-samsung-32",category:"monitors",name:"Samsung Odyssey G5 32-inch",brand:"Samsung",price:13435,type:"Gaming monitor",facet:"32 inch",image:"images/products/mon-samsung-32.png",inStock:true,specs:"QHD IPS · 180Hz · HDR400 · FreeSync"},
   {id:"mon-arzopa-a1",category:"monitors",name:"Arzopa A1 Portable Monitor",brand:"Arzopa",price:4600,type:"Portable monitor",facet:"15.6 inch",image:"images/products/mon-arzopa-a1.png",inStock:false,specs:"15.6-inch FHD IPS · 60Hz · USB-C · Mini HDMI"},
 
-  // Accessories for a complete desk setup.
   {id:"acc-acer-nitro-headset",category:"accessories",name:"Acer Nitro NHW820 Gaming Headset",brand:"Acer",price:500,type:"Headset",facet:"Wired",image:"images/products/acc-acer-nitro-headset.png",inStock:true,featured:true,specs:"Over-ear · Built-in microphone · 3.5mm connection"},
   {id:"acc-acer-nmw810",category:"accessories",name:"Acer Nitro NMW810 Gaming Mouse",brand:"Acer",price:1350,type:"Mouse",facet:"Wired",image:"images/products/acc-acer-nmw810.png",inStock:true,specs:"8 programmable buttons · 4000 DPI · USB wired"},
   {id:"acc-rgb-keyboard",category:"accessories",name:"RGB Mechanical Gaming Keyboard",brand:"Redragon",price:2499,type:"Keyboard",facet:"Mechanical",image:"images/products/acc-rgb-keyboard.png",inStock:true,specs:"Full-size · Mechanical switches · RGB backlight · USB"},

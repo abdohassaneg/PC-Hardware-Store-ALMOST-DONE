@@ -1,4 +1,3 @@
-/* Shared store behavior: product filters, cart, checkout, and local contact feedback. */
 (() => {
   "use strict";
 
@@ -12,7 +11,6 @@
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[char]);
 
-  // Only product IDs and quantities go into local storage.
   function readCart() {
     try {
       const saved = JSON.parse(localStorage.getItem(cartKey) || "[]");
@@ -28,7 +26,7 @@
 
   let cart = readCart();
   const saveCart = () => {
-    try { localStorage.setItem(cartKey, JSON.stringify(cart)); } catch { /* Cart stays usable for this page. */ }
+    try { localStorage.setItem(cartKey, JSON.stringify(cart)); } catch {}
   };
   const findProduct = (id) => products.find((product) => product.id === id);
   const cartQuantity = () => cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -37,7 +35,6 @@
     return sum + (product ? product.price * item.quantity : 0);
   }, 0);
 
-  // Build a product card from the local catalog data.
   function productCard(product) {
     const stock = product.inStock
       ? '<span class="stock-badge">In stock</span>'
@@ -56,7 +53,6 @@
       '</div></article>';
   }
 
-  // The cart drawer is shared by every page and can be opened from the main navigation.
   function mountCart() {
     if (document.querySelector("#cart-drawer")) return;
     const overlay = document.createElement("button");
@@ -248,7 +244,6 @@
     }
   }
 
-  // Filter controls are generated from each department's products.
   function setupCatalog() {
     const results = document.querySelector("#product-list");
     const panel = document.querySelector("#filter-panel");
@@ -333,13 +328,12 @@
     drawProducts();
   }
 
-  // Checkout totals are rebuilt from the same cart used by the drawer.
   function setupCheckout() {
     const summary = document.querySelector("#checkout-summary");
     const form = document.querySelector("#checkout-form");
     if (!summary || !form) return;
     const status = document.querySelector("#checkout-feedback");
-    const shipping = 50; // Flat sample shipping fee in EGP.
+    const shipping = 50;
     function updateSummary() {
       if (!cart.length) {
         summary.innerHTML = '<div class="checkout-empty"><p>Your cart is empty.</p><a class="text-link" href="shop.html#products">Return to the shop </a></div>';
@@ -392,7 +386,6 @@
     });
   }
 
-  // Mark the current section and close the category menu after navigation.
   const currentPage = location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll(".main-nav a").forEach((link) => {
     if (link.getAttribute("href") === currentPage) link.setAttribute("aria-current", "page");

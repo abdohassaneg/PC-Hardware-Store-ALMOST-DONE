@@ -363,12 +363,17 @@
     };
     billingRadios.forEach((radio) => radio.addEventListener("change", updateBillingAddress));
     updateBillingAddress();
-    form.querySelectorAll('input[name="payment-method"]').forEach((radio) => radio.addEventListener("change", () => {
+    const updatePaymentMethod = () => {
       const cardSelected = form.querySelector('input[name="payment-method"]:checked')?.value === "card";
       cardFields.hidden = !cardSelected;
       cardFields.setAttribute("aria-hidden", String(!cardSelected));
+      cardFields.querySelectorAll("input").forEach((field) => {
+        field.required = cardSelected;
+      });
       if (status) status.textContent = "";
-    }));
+    };
+    form.querySelectorAll('input[name="payment-method"]').forEach((radio) => radio.addEventListener("change", updatePaymentMethod));
+    updatePaymentMethod();
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!cart.length) {

@@ -333,6 +333,10 @@
     const form = document.querySelector("#checkout-form");
     if (!summary || !form) return;
     const status = document.querySelector("#checkout-feedback");
+    const checkoutHeading = document.querySelector(".checkout-heading");
+    const checkoutLayout = document.querySelector(".checkout-layout");
+    const confirmation = document.querySelector("#order-confirmation");
+    const confirmationMessage = document.querySelector("#order-confirmation-message");
     const shipping = 50;
     function updateSummary() {
       if (!cart.length) {
@@ -350,19 +354,6 @@
     }
     updateSummary();
     const cardFields = document.querySelector("#card-fields");
-    const billingFields = form.querySelector("#billing-address-fields");
-    const billingRadios = form.querySelectorAll('input[name="billing-address"]');
-    const updateBillingAddress = () => {
-      if (!billingFields) return;
-      const separateAddress = form.querySelector('input[name="billing-address"]:checked')?.value === "different";
-      billingFields.hidden = !separateAddress;
-      billingFields.setAttribute("aria-hidden", String(!separateAddress));
-      billingFields.querySelectorAll("input, select, textarea").forEach((field) => {
-        field.required = separateAddress;
-      });
-    };
-    billingRadios.forEach((radio) => radio.addEventListener("change", updateBillingAddress));
-    updateBillingAddress();
     const updatePaymentMethod = () => {
       const cardSelected = form.querySelector('input[name="payment-method"]:checked')?.value === "card";
       cardFields.hidden = !cardSelected;
@@ -381,13 +372,21 @@
         return;
       }
       const method = form.querySelector('input[name="payment-method"]:checked')?.value;
-      if (status) status.textContent = method === "card"
-        ? "Demo preview only. No payment was processed, and this page did not read, save, or send card details."
-        : "Demo order preview complete. No order was sent to a store or server.";
+      if (!checkoutHeading || !checkoutLayout || !confirmation || !confirmationMessage) {
+        if (status) status.textContent = "Order confirmation is unavailable. Your cart has not been cleared.";
+        return;
+      }
+      confirmationMessage.textContent = method === "card"
+        ? "Your order is confirmed. We’ll notify you once it ships."
+        : "Your order is confirmed. We’ll notify you once it ships.";
       cart = [];
       saveCart();
       updateCartUI();
       updateSummary();
+      checkoutHeading.hidden = true;
+      checkoutLayout.hidden = true;
+      confirmation.hidden = false;
+      confirmation.focus();
     });
   }
 

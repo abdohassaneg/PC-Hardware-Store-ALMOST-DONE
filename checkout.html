@@ -30,7 +30,6 @@
         <li class="is-current"><span>01</span> Contact</li>
         <li><span>02</span> Delivery</li>
         <li><span>03</span> Payment</li>
-        <li><span>04</span> Billing</li>
       </ol>
     </div>
     <div class="checkout-layout">
@@ -52,13 +51,12 @@
             <div><p class="eyebrow">DELIVERY</p><h2 id="delivery-title">Delivery address</h2></div>
           </div>
           <div class="checkout-fields-grid">
-            <div class="checkout-country field-wide"><span>Country / Region</span><strong>Egypt</strong></div>
             <div class="form-row"><label for="demo-first-name">First name</label><input id="demo-first-name" type="text" autocomplete="off" required></div>
             <div class="form-row"><label for="demo-last-name">Last name</label><input id="demo-last-name" type="text" autocomplete="off" required></div>
             <div class="form-row field-wide"><label for="demo-address">Address</label><input id="demo-address" type="text" autocomplete="off" placeholder="Street and building" required></div>
             <div class="form-row field-wide"><label for="demo-apartment">Apartment, suite, etc. <span class="optional-label">(optional)</span></label><input id="demo-apartment" type="text" autocomplete="off"></div>
             <div class="form-row"><label for="demo-city">City</label><input id="demo-city" type="text" autocomplete="off" required></div>
-            <div class="form-row"><label for="demo-governorate">Governorate</label><select id="demo-governorate" required><option value="" selected disabled>Choose governorate</option><option>Cairo</option><option>Giza</option><option>Alexandria</option><option>Other</option></select></div>
+            <div class="form-row"><label for="demo-governorate">Governorate</label><select id="demo-governorate" required><option value="" selected disabled>Choose governorate</option><option>Ismailia</option><option>Cairo</option><option>Alexandria</option></select></div>
             <div class="form-row"><label for="demo-postal-code">Postal code <span class="optional-label">(optional)</span></label><input id="demo-postal-code" type="text" autocomplete="off"></div>
           </div>
         </section>
@@ -80,21 +78,6 @@
           </div>
         </section>
 
-        <section class="checkout-section billing-section" aria-labelledby="billing-title">
-          <div class="checkout-section-heading">
-            <span class="checkout-step-number">04</span>
-            <div><p class="eyebrow">BILLING ADDRESS</p><h2 id="billing-title">Where should we send the bill?</h2></div>
-          </div>
-          <div class="billing-address-choice-list">
-            <label class="billing-choice"><input type="radio" name="billing-address" value="same" checked><span>Same as delivery address</span></label>
-            <label class="billing-choice"><input type="radio" name="billing-address" value="different"><span>Use a different billing address</span></label>
-          </div>
-          <div id="billing-address-fields" class="checkout-fields-grid billing-address-fields" hidden aria-hidden="true">
-            <div class="form-row field-wide"><label for="billing-address">Billing address</label><input id="billing-address" type="text" autocomplete="off"></div>
-            <div class="form-row"><label for="billing-city">City</label><input id="billing-city" type="text" autocomplete="off"></div>
-            <div class="form-row"><label for="billing-governorate">Governorate</label><select id="billing-governorate"><option value="" selected disabled>Choose governorate</option><option>Cairo</option><option>Giza</option><option>Alexandria</option><option>Other</option></select></div>
-          </div>
-        </section>
       </form>
 
       <aside class="checkout-summary-card" aria-labelledby="summary-title">
@@ -107,8 +90,15 @@
         </div>
       </aside>
     </div>
+    <section class="order-confirmation checkout-section" id="order-confirmation" hidden aria-labelledby="order-confirmation-title" aria-live="polite" tabindex="-1">
+      <span class="order-confirmation-icon" aria-hidden="true">&#10003;</span>
+      <p class="eyebrow">ORDER COMPLETED</p>
+      <h1 id="order-confirmation-title">Thank you for your order!</h1>
+      <p class="order-confirmation-message" id="order-confirmation-message"></p>
+      <a class="button button-gold" href="shop.html#products">Continue shopping</a>
+    </section>
   </main>
-  <footer class="site-footer"><a class="brand" href="index.html">PC <span>HARDWARE</span> STORE</a><p>Hardware for work, play, and everything in between.</p><p class="copyright">© 2026 PC Hardware Store · Sample project prices</p></footer>
+  <footer class="site-footer"><a class="brand" href="index.html">PC <span>HARDWARE</span> STORE</a><p class="copyright">© 2026 PC Hardware Store</p></footer>
   <script src="catalog.js" defer></script><script src="app.js" defer></script>
 </body>
 </html>

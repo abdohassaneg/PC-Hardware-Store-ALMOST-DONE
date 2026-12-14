@@ -1,9 +1,6 @@
 (() => {
   "use strict";
 
-  // ---------------------------------------------------------------------
-  // Shared state: product/category data loaded from catalog.js
-  // ---------------------------------------------------------------------
   const products = Array.isArray(window.PC_PRODUCTS) ? window.PC_PRODUCTS : [];
   const categories = window.PC_CATEGORIES || {};
   const cartKey = "pcHardwareStoreCart";
@@ -14,9 +11,6 @@
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[char]);
 
-  // ---------------------------------------------------------------------
-  // Cart data: read/save the cart and compute totals
-  // ---------------------------------------------------------------------
   function readCart() {
     try {
       const saved = JSON.parse(localStorage.getItem(cartKey) || "[]");
@@ -41,9 +35,6 @@
     return sum + (product ? product.price * item.quantity : 0);
   }, 0);
 
-  // ---------------------------------------------------------------------
-  // Cart actions: add items, respond to +/-/remove clicks
-  // ---------------------------------------------------------------------
   function addToCart(id, quantityValue = 1, shouldOpenCart = true) {
     const product = findProduct(id);
     const quantity = Math.max(1, Math.floor(Number(quantityValue) || 1));
@@ -73,9 +64,6 @@
     updateCartUI();
   }
 
-  // ---------------------------------------------------------------------
-  // Cart UI: the slide-out drawer (mount, open, close, render)
-  // ---------------------------------------------------------------------
   function mountCart() {
     if (document.querySelector("#cart-drawer")) return;
     const overlay = document.createElement("button");
@@ -150,9 +138,6 @@
       '<p>Shipping and final total are shown at checkout.</p><a class="button button-gold checkout-link" href="checkout.html">Continue to checkout</a>';
   }
 
-  // ---------------------------------------------------------------------
-  // Product card rendering (shared by home, catalog, and product pages)
-  // ---------------------------------------------------------------------
   function productCard(product) {
     const stock = product.inStock
       ? '<span class="stock-badge">In stock</span>'
@@ -171,9 +156,6 @@
       '</div></article>';
   }
 
-  // ---------------------------------------------------------------------
-  // Page controllers: product detail, catalog/filter grid, checkout
-  // ---------------------------------------------------------------------
   function setupProductDetail() {
     const detail = document.querySelector("#product-detail-content");
     if (!detail) return;
@@ -408,9 +390,6 @@
     });
   }
 
-  // ---------------------------------------------------------------------
-  // Page initialization: nav state, global click handling, per-page render
-  // ---------------------------------------------------------------------
   const currentPage = location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll(".main-nav a").forEach((link) => {
     if (link.getAttribute("href") === currentPage) link.setAttribute("aria-current", "page");
@@ -419,6 +398,50 @@
     link.closest("details").open = false;
   }));
 
+
+  function setupTheme() {
+    const themeKey = "pcHardwareStoreTheme";
+    let saved = "dark";
+    try {
+      const stored = localStorage.getItem(themeKey);
+      if (stored === "light" || stored === "dark") saved = stored;
+    } catch {}
+
+    const applyTheme = (theme) => {
+      document.documentElement.setAttribute("data-theme", theme);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "light" ? "#f5f3ee" : "#090909");
+      document.querySelectorAll(".theme-toggle").forEach((btn) => {
+        const isLight = theme === "light";
+        btn.setAttribute("aria-pressed", String(isLight));
+        btn.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
+        btn.textContent = isLight ? "☀ Light" : "☾ Dark";
+      });
+    };
+
+    const nav = document.querySelector(".main-nav");
+    if (nav && !nav.querySelector(".theme-toggle")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "theme-toggle";
+      const cartBtn = nav.querySelector(".cart-toggle");
+      if (cartBtn) nav.insertBefore(btn, cartBtn);
+      else nav.appendChild(btn);
+    }
+
+    document.querySelectorAll(".theme-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        const next = current === "light" ? "dark" : "light";
+        try { localStorage.setItem(themeKey, next); } catch {}
+        applyTheme(next);
+      });
+    });
+
+    applyTheme(saved);
+  }
+
+  setupTheme();
   mountCart();
   document.addEventListener("click", (event) => {
     const productLink = event.target.closest(".product-card-link");

@@ -1,363 +1,342 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090909">
-        <title>
-            PC Hardware Store | Home
-        </title>
-        <link rel="icon" type="image/svg+xml" href="images/pc-icon.svg"><link rel="stylesheet" href="style.css">
-    </head>
-    
-    <body class="home-page">
-          
-        <header class="site-header">
-                
-            <a class="brand" href="index.html" aria-label="PC Hardware Store home">
-                PC <span>HARDWARE</span> STORE
-            </a>
-                
-            <nav class="main-nav" aria-label="Main navigation">
-                      
-                <a href="index.html">
-                    Home
-                </a>
-                      
-                <a href="shop.html">
-                    Shop
-                </a>
-                      
-                <a href="about.html">
-                    About Us
-                </a>
-                      
-                <a href="contact.html">
-                    Contact Us
-                </a>
-                      
-                <button class="cart-toggle" type="button" aria-label="Open shopping cart">
-                    Cart <span class="cart-count">0</span>
-                </button>
-                    
-            </nav>
-              
-        </header>
-          
-        <main>
-                
-            <section class="hero">
-                <div class="hero-copy">
-                    <h1>
-                        Everything your PC needs in one place.
-                    </h1>
-                    <p class="hero-description">
-                        Explore gaming PCs, laptops, monitors, and the parts that bring your build to life.
-                    </p>
-                    <a class="button button-outline" href="shop.html#products">
-                        Shop All
-                    </a>
-                </div>
-            </section>
-                
-            <section class="category-showcase section-shell">
-                <div class="section-heading">
-                    <div>
-                        <h2>
-                            Shop by category
-                        </h2>
-                    </div>
-                </div>
-                <div class="category-tiles">
-                          
-                    <a href="gaming-pcs.html">
-                        <img class="category-tile-image" src="images/hero-pc.png" alt="Gaming PC setup" loading="lazy">
-                        <div class="category-tile-copy">
-                            <strong>Gaming PCs &amp; Bundles</strong>
-                        </div>
-                    </a>
-                          
-                    <a href="laptops.html">
-                        <img class="category-tile-image" src="images/gaming-laptop.png" alt="Gaming laptop" loading="lazy">
-                        <div class="category-tile-copy">
-                            <strong>Laptops</strong>
-                        </div>
-                    </a>
-                          
-                    <a href="components.html">
-                        <img class="category-tile-image" src="images/motherboard.png" alt="PC motherboard and components" loading="lazy">
-                        <div class="category-tile-copy">
-                            <strong>Computer Components</strong>
-                        </div>
-                    </a>
-                          
-                    <a href="monitors.html">
-                        <img class="category-tile-image" src="images/ultrawide-monitor.png" alt="Ultrawide PC monitor" loading="lazy">
-                        <div class="category-tile-copy">
-                            <strong>Monitors</strong>
-                        </div>
-                    </a>
-                          
-                    <a href="accessories.html">
-                        <img class="category-tile-image" src="images/gaming-accessories.png" alt="Gaming keyboard, mouse, and headset" loading="lazy">
-                        <div class="category-tile-copy">
-                            <strong>Accessories</strong>
-                        </div>
-                    </a>
-                        
-                </div>
-            </section>
-                
-            <section class="home-department section-shell" aria-labelledby="gaming-department-title">
-                      
-                <aside class="department-feature">
-                    <img src="images/hero-pc.jpeg" alt="" loading="lazy">
-                    <div class="department-feature-content">
-                        <p class="eyebrow">
-                            READY TO PLAY
-                        </p>
-                        <h2 id="gaming-department-title">
-                            Gaming PCs &amp; Bundles
-                        </h2>
-                        <p>
-                            Powerful setups for smooth play and everyday work.
-                        </p>
-                        <a class="button button-outline" href="gaming-pcs.html">
-                            Explore gaming PCs 
-                        </a>
-                    </div>
-                </aside>
-                      
-                <div class="department-products">
-                    <div class="section-heading">
-                        <div>
-                            <p class="eyebrow">
-                                GAMING PC SPOTLIGHT
-                            </p>
-                            <h2>
-                                Popular gaming setups
-                            </h2>
-                        </div>
-                        <a class="text-link" href="gaming-pcs.html">
-                            View all 
-                        </a>
-                    </div>
-                    <div class="product-grid department-product-grid" id="department-gaming">
-                    </div>
-                </div>
-                    
-            </section>
-                
-            <section class="home-department section-shell" aria-labelledby="laptops-department-title">
-                      
-                <aside class="department-feature">
-                    <img src="images/gaming-laptop.jpeg" alt="" loading="lazy">
-                    <div class="department-feature-content">
-                        <p class="eyebrow">
-                            POWER THAT TRAVELS
-                        </p>
-                        <h2 id="laptops-department-title">
-                            Laptops
-                        </h2>
-                        <p>
-                            Portable performance for class, work, and gaming.
-                        </p>
-                        <a class="button button-outline" href="laptops.html">
-                            Explore laptops 
-                        </a>
-                    </div>
-                </aside>
-                      
-                <div class="department-products">
-                    <div class="section-heading">
-                        <div>
-                            <p class="eyebrow">
-                                LAPTOP SPOTLIGHT
-                            </p>
-                            <h2>
-                                Popular gaming laptops
-                            </h2>
-                        </div>
-                        <a class="text-link" href="laptops.html">
-                            View all 
-                        </a>
-                    </div>
-                    <div class="product-grid department-product-grid" id="department-laptops">
-                    </div>
-                </div>
-                    
-            </section>
-                
-            <section class="home-department section-shell" aria-labelledby="components-department-title">
-                      
-                <aside class="department-feature">
-                    <img src="images/motherboard.jpeg" alt="" loading="lazy">
-                    <div class="department-feature-content">
-                        <p class="eyebrow">
-                            BUILD YOUR OWN
-                        </p>
-                        <h2 id="components-department-title">
-                            Computer Components
-                        </h2>
-                        <p>
-                            Core parts for a balanced custom PC build.
-                        </p>
-                        <a class="button button-outline" href="components.html">
-                            Explore components 
-                        </a>
-                    </div>
-                </aside>
-                      
-                <div class="department-products">
-                    <div class="section-heading">
-                        <div>
-                            <p class="eyebrow">
-                                COMPONENT SPOTLIGHT
-                            </p>
-                            <h2>
-                                Popular components
-                            </h2>
-                        </div>
-                        <a class="text-link" href="components.html">
-                            View all 
-                        </a>
-                    </div>
-                    <div class="product-grid department-product-grid" id="department-components">
-                    </div>
-                </div>
-                    
-            </section>
-                
-            <section class="home-department section-shell" aria-labelledby="monitors-department-title">
-                      
-                <aside class="department-feature">
-                    <img src="images/ultrawide-monitor.jpeg" alt="" loading="lazy">
-                    <div class="department-feature-content">
-                        <p class="eyebrow">
-                            SEE EVERY DETAIL
-                        </p>
-                        <h2 id="monitors-department-title">
-                            Monitors
-                        </h2>
-                        <p>
-                            Choose a display for sharper play and productive days.
-                        </p>
-                        <a class="button button-outline" href="monitors.html">
-                            Explore monitors 
-                        </a>
-                    </div>
-                </aside>
-                      
-                <div class="department-products">
-                    <div class="section-heading">
-                        <div>
-                            <p class="eyebrow">
-                                DISPLAY SPOTLIGHT
-                            </p>
-                            <h2>
-                                Popular monitor
-                            </h2>
-                        </div>
-                        <a class="text-link" href="monitors.html">
-                            View all 
-                        </a>
-                    </div>
-                    <div class="product-grid department-product-grid" id="department-monitors">
-                    </div>
-                </div>
-                    
-            </section>
-                
-            <section class="home-department section-shell" aria-labelledby="accessories-department-title">
-                      
-                <aside class="department-feature">
-                    <img src="images/gaming-accessories.jpeg" alt="" loading="lazy">
-                    <div class="department-feature-content">
-                        <p class="eyebrow">
-                            FINISH YOUR SETUP
-                        </p>
-                        <h2 id="accessories-department-title">
-                            Accessories
-                        </h2>
-                        <p>
-                            Complete your desk with useful everyday gear.
-                        </p>
-                        <a class="button button-outline" href="accessories.html">
-                            Explore accessories 
-                        </a>
-                    </div>
-                </aside>
-                      
-                <div class="department-products">
-                    <div class="section-heading">
-                        <div>
-                            <p class="eyebrow">
-                                ACCESSORY SPOTLIGHT
-                            </p>
-                            <h2>
-                                Popular accessories
-                            </h2>
-                        </div>
-                        <a class="text-link" href="accessories.html">
-                            View all 
-                        </a>
-                    </div>
-                    <div class="product-grid department-product-grid" id="department-accessories">
-                    </div>
-                </div>
-                    
-            </section>
-                
-            <section class="story-band">
-                <div>
-                    <p class="eyebrow">
-                        GEAR UP FOR YOUR NEXT BUILD
-                    </p>
-                    <h2>
-                        Everything your setup needs.
-                    </h2>
-                </div>
-                <div class="story-band-actions">
-                          
-                    <a class="text-link" href="about.html">
-                        About our store
-                    </a>
-                          
-                    <div class="social-links" role="group" aria-label="Follow PC Hardware Store">
-                                
-                        <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.6" cy="6.5" r="1.05" fill="currentColor"/></svg>
-        
-                        </a>
-                                
-                        <a class="social-link" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-                                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.8 3v11.2a4.1 4.1 0 1 1-3.2-4M14.8 3c.45 2.7 2.05 4.35 5 4.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        
-                        </a>
-                                
-                        <a class="social-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="currentColor"/><path d="m10 8.6 6.1 3.4-6.1 3.4z" fill="#090909"/></svg>
-        
-                        </a>
-                              
-                    </div>
-                        
-                </div>
-            </section>
-              
-        </main>
-          
-        <footer class="site-footer">
-            <a class="brand" href="index.html">
-                PC <span>HARDWARE</span> STORE
-            </a>
-            <p class="copyright">
-                © 2026 PC Hardware Store
-            </p>
-        </footer>
-          
-        <script src="catalog.js" defer>
-        </script>
-        <script src="app.js" defer>
-        </script>
-        
-    </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090909" />
+  <title>PC Hardware Store | Custom Gaming PCs &amp; Hardware</title>
+  <link rel="icon" type="image/svg+xml" href="images/pc-icon.svg?v=3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="catalog.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="PC Hardware Store home">
+      PC <span>HARDWARE</span> STORE
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html" class="active">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <button class="cart-toggle" type="button" aria-label="Open shopping cart">
+        Cart <span class="cart-count">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Banner (NZXT Contained XL Banner) -->
+    <section class="hero-wrap">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="section-kicker">Precision Built Systems</span>
+          <h1>Engineered in Black &amp; Gold.</h1>
+          <p class="hero-description">
+            Custom liquid-cooled gaming rigs, flagship components, and ultra-responsive peripherals crafted for zero-compromise performance.
+          </p>
+          <div class="hero-actions">
+            <a href="shop.html#products" class="button button-outline">Shop All Systems</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NZXT-Style 2-Column Feature Duo -->
+    <section class="nzxt-feature-duo section-shell" aria-label="Featured Collections">
+      <div class="nzxt-duo-grid">
+        <article class="nzxt-duo-card">
+          <a href="gaming-pcs.html" class="nzxt-duo-link">
+            <div class="nzxt-duo-media is-landscape">
+              <img src="images/hero-pc.png" alt="Flagship Custom Gaming PC" class="pos-pc-landscape" />
+            </div>
+            <div class="nzxt-duo-body">
+              <h2>Flagship Gaming PCs</h2>
+              <p>Hand-assembled workstations and 4K gaming towers with brushed gold thermal accents.</p>
+              <span class="nzxt-explore-link">Explore</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="nzxt-duo-card">
+          <a href="laptops.html" class="nzxt-duo-link">
+            <div class="nzxt-duo-media is-landscape">
+              <img src="images/gaming-laptop.png" alt="Obsidian Gaming Laptop" class="pos-center" />
+            </div>
+            <div class="nzxt-duo-body">
+              <h2>Pro Gaming Laptops</h2>
+              <p>Desktop-grade RTX performance inside a CNC-milled matte obsidian chassis.</p>
+              <span class="nzxt-explore-link">Explore</span>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- NZXT-Style 2x2 Highlights Grid -->
+    <section class="nzxt-highlights section-shell" aria-label="New Arrivals and Highlights">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">New Arrivals</span>
+          <h2>Hardware Highlights</h2>
+        </div>
+        <a href="shop.html#products" class="section-link">View All Hardware &rarr;</a>
+      </div>
+
+      <div class="nzxt-highlights-grid">
+        <article class="nzxt-highlight-card">
+          <a href="components.html" class="nzxt-highlight-link">
+            <div class="nzxt-highlight-media">
+              <img src="images/graphics-card.png" alt="Triple-Fan Gold Edition Graphics Card" />
+            </div>
+            <div class="nzxt-highlight-body">
+              <span class="highlight-tag">GPU Series</span>
+              <h3>RTX Graphics Cards</h3>
+              <p>Triple-axial cooling shroud with custom gold heatpipe accents for silent 4K frame rates.</p>
+              <span class="nzxt-explore-link">Shop GPUs</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="nzxt-highlight-card">
+          <a href="components.html" class="nzxt-highlight-link">
+            <div class="nzxt-highlight-media">
+              <img src="images/memory-kit.png" alt="DDR5 Gold RGB Memory Kit" />
+            </div>
+            <div class="nzxt-highlight-body">
+              <span class="highlight-tag">DDR5 Memory</span>
+              <h3>6400MT/s Gold Kits</h3>
+              <p>Low-latency anodized aluminum heatspreaders tuned for extreme multitasking.</p>
+              <span class="nzxt-explore-link">Shop Memory</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="nzxt-highlight-card">
+          <a href="components.html" class="nzxt-highlight-link">
+            <div class="nzxt-highlight-media">
+              <img src="images/motherboard.png" alt="Flagship Motherboard" />
+            </div>
+            <div class="nzxt-highlight-body">
+              <span class="highlight-tag">Core Platform</span>
+              <h3>Z-Series Motherboards</h3>
+              <p>Reinforced PCIe 5.0 armor, multi-M.2 thermal shields, and 20-phase power delivery.</p>
+              <span class="nzxt-explore-link">Shop Boards</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="nzxt-highlight-card">
+          <a href="monitors.html" class="nzxt-highlight-link">
+            <div class="nzxt-highlight-media">
+              <img src="images/ultrawide-monitor.png" alt="Curved Ultrawide OLED Gaming Monitor" />
+            </div>
+            <div class="nzxt-highlight-body">
+              <span class="highlight-tag">Visuals</span>
+              <h3>Curved Ultrawide OLED</h3>
+              <p>240Hz refresh rate, 0.03ms response time, and true deep-black contrast.</p>
+              <span class="nzxt-explore-link">Shop Monitors</span>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- NZXT-Style Portrait Category Showcase (Uses tall .jpeg assets) -->
+    <section class="category-showcase section-shell" aria-label="Shop by Category">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Departments</span>
+          <h2>Explore by Category</h2>
+        </div>
+        <a href="shop.html" class="section-link">Browse Full Catalog &rarr;</a>
+      </div>
+
+      <div class="category-tiles">
+        <a href="gaming-pcs.html" class="category-tile">
+          <div class="category-tile-image">
+            <img src="images/hero-pc.jpeg" alt="Custom Gaming PCs" class="pos-portrait-pc" />
+          </div>
+          <div class="category-tile-copy">
+            <div>
+              <h3>Gaming PCs</h3>
+            </div>
+            <span class="category-tile-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+        </a>
+
+        <a href="laptops.html" class="category-tile">
+          <div class="category-tile-image">
+            <img src="images/gaming-laptop.jpeg" alt="Gaming Laptops" class="pos-portrait-laptop" />
+          </div>
+          <div class="category-tile-copy">
+            <div>
+              <h3>Laptops</h3>
+            </div>
+            <span class="category-tile-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+        </a>
+
+        <a href="components.html" class="category-tile">
+          <div class="category-tile-image">
+            <img src="images/motherboard.jpeg" alt="PC Components" class="pos-portrait-center" />
+          </div>
+          <div class="category-tile-copy">
+            <div>
+              <h3>Components</h3>
+            </div>
+            <span class="category-tile-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+        </a>
+
+        <a href="monitors.html" class="category-tile">
+          <div class="category-tile-image">
+            <img src="images/ultrawide-monitor.jpeg" alt="Ultrawide Monitors" class="pos-portrait-center" />
+          </div>
+          <div class="category-tile-copy">
+            <div>
+              <h3>Monitors</h3>
+            </div>
+            <span class="category-tile-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+        </a>
+
+        <a href="accessories.html" class="category-tile">
+          <div class="category-tile-image">
+            <img src="images/gaming-accessories.jpeg" alt="Gaming Accessories" class="pos-portrait-accessories" />
+          </div>
+          <div class="category-tile-copy">
+            <div>
+              <h3>Accessories</h3>
+            </div>
+            <span class="category-tile-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5 Department Spotlights (Wired to app.js .department-product-grid) -->
+    <section class="home-department section-shell" aria-labelledby="gaming-department-title">
+      <div class="department-grid">
+        <div class="department-media is-landscape">
+          <img src="images/hero-pc.png" alt="Custom Gaming Desktops" class="pos-pc-landscape" />
+        </div>
+        <div class="department-copy">
+          <span class="section-kicker">Department 01</span>
+          <h2 id="gaming-department-title">Custom Gaming PCs</h2>
+          <p>Hand-tuned airflow, tempered glass acoustics, and cable-managed interiors built to order.</p>
+          <a href="gaming-pcs.html" class="button button-outline">Explore Gaming PCs</a>
+        </div>
+      </div>
+      <div class="department-product-grid product-grid" id="department-gaming"></div>
+    </section>
+
+    <section class="home-department section-shell" aria-labelledby="laptops-department-title">
+      <div class="department-grid is-reversed">
+        <div class="department-media is-landscape">
+          <img src="images/gaming-laptop.png" alt="High Performance Gaming Laptops" />
+        </div>
+        <div class="department-copy">
+          <span class="section-kicker">Department 02</span>
+          <h2 id="laptops-department-title">Gaming Laptops</h2>
+          <p>High-refresh displays paired with portable thermal engineering for creators and competitive players.</p>
+          <a href="laptops.html" class="button button-outline">Explore Laptops</a>
+        </div>
+      </div>
+      <div class="department-product-grid product-grid" id="department-laptops"></div>
+    </section>
+
+    <section class="home-department section-shell" aria-labelledby="components-department-title">
+      <div class="department-grid">
+        <div class="department-media is-square">
+          <img src="images/motherboard.png" alt="Core PC Components" />
+        </div>
+        <div class="department-copy">
+          <span class="section-kicker">Department 03</span>
+          <h2 id="components-department-title">Core Components</h2>
+          <p>Motherboards, triple-fan graphics cards, and high-speed DDR5 kits ready for your next upgrade.</p>
+          <a href="components.html" class="button button-outline">Explore Components</a>
+        </div>
+      </div>
+      <div class="department-product-grid product-grid" id="department-components"></div>
+    </section>
+
+    <section class="home-department section-shell" aria-labelledby="monitors-department-title">
+      <div class="department-grid is-reversed">
+        <div class="department-media is-square">
+          <img src="images/ultrawide-monitor.png" alt="Curved Ultrawide Displays" />
+        </div>
+        <div class="department-copy">
+          <span class="section-kicker">Department 04</span>
+          <h2 id="monitors-department-title">Ultrawide Monitors</h2>
+          <p>Immersive curved panels with factory-calibrated color accuracy and ultra-low latency.</p>
+          <a href="monitors.html" class="button button-outline">Explore Monitors</a>
+        </div>
+      </div>
+      <div class="department-product-grid product-grid" id="department-monitors"></div>
+    </section>
+
+    <section class="home-department section-shell" aria-labelledby="accessories-department-title">
+      <div class="department-grid">
+        <div class="department-media is-square">
+          <img src="images/gaming-accessories.png" alt="Mechanical Keyboards, Headsets &amp; Mice" />
+        </div>
+        <div class="department-copy">
+          <span class="section-kicker">Department 05</span>
+          <h2 id="accessories-department-title">Peripherals &amp; Gear</h2>
+          <p>Wireless precision mice, tactile mechanical keyboards, and studio-grade acoustic headsets.</p>
+          <a href="accessories.html" class="button button-outline">Explore Accessories</a>
+        </div>
+      </div>
+      <div class="department-product-grid product-grid" id="department-accessories"></div>
+    </section>
+
+    <!-- NZXT-Style Centered Mission Closer -->
+    <section class="story-band section-shell">
+      <div class="story-band-inner">
+        <img src="images/pc-icon.svg" alt="PC Hardware Store Emblem" class="story-emblem" />
+        <span class="section-kicker">Our Standard</span>
+        <h2>Built Without Shortcuts.</h2>
+        <p>
+          Every system is stress-tested for 48 hours under sustained thermal load before leaving our studio, backed by lifetime build support.
+        </p>
+        <div class="story-band-actions">
+          <a href="about.html" class="button button-gold">Our Craftsmanship</a>
+          <a href="contact.html" class="button button-outline">Talk to a Builder</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          PC <span>HARDWARE</span> STORE
+        </a>
+        <p>Custom gaming PCs, precision hardware, and refined desk setups.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="shop.html">Shop</a>
+        <a href="gaming-pcs.html">Gaming PCs</a>
+        <a href="components.html">Components</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+
+      <div class="social-links" aria-label="Social Media">
+        <a href="#" class="social-link" aria-label="Instagram">Instagram</a>
+        <a href="#" class="social-link" aria-label="TikTok">TikTok</a>
+        <a href="#" class="social-link" aria-label="YouTube">YouTube</a>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 PC Hardware Store</p>
+  </footer>
+</body>
 </html>

@@ -1,6 +1,9 @@
 (() => {
   "use strict";
 
+  // ---------------------------------------------------------------------
+  // Shared state: product/category data loaded from catalog.js
+  // ---------------------------------------------------------------------
   const products = Array.isArray(window.PC_PRODUCTS) ? window.PC_PRODUCTS : [];
   const categories = window.PC_CATEGORIES || {};
   const cartKey = "pcHardwareStoreCart";
@@ -11,6 +14,9 @@
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[char]);
 
+  // ---------------------------------------------------------------------
+  // Cart data: read/save the cart and compute totals
+  // ---------------------------------------------------------------------
   function readCart() {
     try {
       const saved = JSON.parse(localStorage.getItem(cartKey) || "[]");
@@ -35,24 +41,41 @@
     return sum + (product ? product.price * item.quantity : 0);
   }, 0);
 
-  function productCard(product) {
-    const stock = product.inStock
-      ? '<span class="stock-badge">In stock</span>'
-      : '<span class="stock-badge is-unavailable">Currently unavailable</span>';
-    return '<article class="product-card">' +
-      '<a class="product-card-link" href="product.html?id=' + encodeURIComponent(product.id) + '" data-product-id="' + escapeHTML(product.id) + '" aria-label="View details for ' + escapeHTML(product.name) + '"></a>' +
-      '<div class="product-image">' +
-        '<img src="' + escapeHTML(product.image) + '" alt="' + escapeHTML(product.name) + '" loading="lazy">' +
-      '</div><div class="product-info">' +
-        '<div class="product-card-meta"><span>' + escapeHTML(product.brand) + '</span>' + stock + '</div>' +
-        '<h3>' + escapeHTML(product.name) + '</h3>' +
-        '<p class="product-description">' + escapeHTML(product.specs) + '</p>' +
-        '<div class="product-card-bottom"><div><span class="price-label">Sample project price</span><strong class="product-price">' + money(product.price) + '</strong></div>' +
-        '<button class="button button-gold add-to-cart" type="button" data-product-id="' + escapeHTML(product.id) + '"' +
-          (product.inStock ? "" : " disabled") + '>' + (product.inStock ? "Add to cart" : "Unavailable") + '</button></div>' +
-      '</div></article>';
+  // ---------------------------------------------------------------------
+  // Cart actions: add items, respond to +/-/remove clicks
+  // ---------------------------------------------------------------------
+  function addToCart(id, quantityValue = 1, shouldOpenCart = true) {
+    const product = findProduct(id);
+    const quantity = Math.max(1, Math.floor(Number(quantityValue) || 1));
+    if (!product || !product.inStock) return false;
+    const existing = cart.find((item) => item.id === id);
+    if (existing) existing.quantity += quantity;
+    else cart.push({ id, quantity });
+    saveCart();
+    updateCartUI();
+    if (shouldOpenCart) openCart();
+    return true;
   }
 
+  function handleCartAction(event) {
+    const button = event.target.closest("[data-cart-action], .cart-close");
+    if (!button) return;
+    if (button.classList.contains("cart-close")) { closeCart(); return; }
+    const index = cart.findIndex((item) => item.id === button.dataset.id);
+    if (index < 0) return;
+    if (button.dataset.cartAction === "remove") cart.splice(index, 1);
+    if (button.dataset.cartAction === "increase") cart[index].quantity += 1;
+    if (button.dataset.cartAction === "decrease") {
+      cart[index].quantity -= 1;
+      if (cart[index].quantity < 1) cart.splice(index, 1);
+    }
+    saveCart();
+    updateCartUI();
+  }
+
+  // ---------------------------------------------------------------------
+  // Cart UI: the slide-out drawer (mount, open, close, render)
+  // ---------------------------------------------------------------------
   function mountCart() {
     if (document.querySelector("#cart-drawer")) return;
     const overlay = document.createElement("button");
@@ -127,35 +150,30 @@
       '<p>Shipping and final total are shown at checkout.</p><a class="button button-gold checkout-link" href="checkout.html">Continue to checkout</a>';
   }
 
-  function handleCartAction(event) {
-    const button = event.target.closest("[data-cart-action], .cart-close");
-    if (!button) return;
-    if (button.classList.contains("cart-close")) { closeCart(); return; }
-    const index = cart.findIndex((item) => item.id === button.dataset.id);
-    if (index < 0) return;
-    if (button.dataset.cartAction === "remove") cart.splice(index, 1);
-    if (button.dataset.cartAction === "increase") cart[index].quantity += 1;
-    if (button.dataset.cartAction === "decrease") {
-      cart[index].quantity -= 1;
-      if (cart[index].quantity < 1) cart.splice(index, 1);
-    }
-    saveCart();
-    updateCartUI();
+  // ---------------------------------------------------------------------
+  // Product card rendering (shared by home, catalog, and product pages)
+  // ---------------------------------------------------------------------
+  function productCard(product) {
+    const stock = product.inStock
+      ? '<span class="stock-badge">In stock</span>'
+      : '<span class="stock-badge is-unavailable">Currently unavailable</span>';
+    return '<article class="product-card">' +
+      '<a class="product-card-link" href="product.html?id=' + encodeURIComponent(product.id) + '" data-product-id="' + escapeHTML(product.id) + '" aria-label="View details for ' + escapeHTML(product.name) + '"></a>' +
+      '<div class="product-image">' +
+        '<img src="' + escapeHTML(product.image) + '" alt="' + escapeHTML(product.name) + '" loading="lazy">' +
+      '</div><div class="product-info">' +
+        '<div class="product-card-meta"><span>' + escapeHTML(product.brand) + '</span>' + stock + '</div>' +
+        '<h3>' + escapeHTML(product.name) + '</h3>' +
+        '<p class="product-description">' + escapeHTML(product.specs) + '</p>' +
+        '<div class="product-card-bottom"><div><span class="price-label">Sample project price</span><strong class="product-price">' + money(product.price) + '</strong></div>' +
+        '<button class="button button-gold add-to-cart" type="button" data-product-id="' + escapeHTML(product.id) + '"' +
+          (product.inStock ? "" : " disabled") + '>' + (product.inStock ? "Add to cart" : "Unavailable") + '</button></div>' +
+      '</div></article>';
   }
 
-  function addToCart(id, quantityValue = 1, shouldOpenCart = true) {
-    const product = findProduct(id);
-    const quantity = Math.max(1, Math.floor(Number(quantityValue) || 1));
-    if (!product || !product.inStock) return false;
-    const existing = cart.find((item) => item.id === id);
-    if (existing) existing.quantity += quantity;
-    else cart.push({ id, quantity });
-    saveCart();
-    updateCartUI();
-    if (shouldOpenCart) openCart();
-    return true;
-  }
-
+  // ---------------------------------------------------------------------
+  // Page controllers: product detail, catalog/filter grid, checkout
+  // ---------------------------------------------------------------------
   function setupProductDetail() {
     const detail = document.querySelector("#product-detail-content");
     if (!detail) return;
@@ -390,6 +408,9 @@
     });
   }
 
+  // ---------------------------------------------------------------------
+  // Page initialization: nav state, global click handling, per-page render
+  // ---------------------------------------------------------------------
   const currentPage = location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll(".main-nav a").forEach((link) => {
     if (link.getAttribute("href") === currentPage) link.setAttribute("aria-current", "page");
